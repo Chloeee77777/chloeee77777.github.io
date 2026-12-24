@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Xinyue Yang, a data science undergraduate working on 3D medical image segmentation and vision foundation models.">
+  <meta name="theme-color" content="#f8f7f2">
+  <title>Xinyue Yang</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main" data-zh="跳到正文">Skip to content</a>
+  <header class="site-header shell">
+    <nav aria-label="Main navigation" data-zh-label="主导航">
+      <a href="#research" data-zh="研究">Research</a>
+      <a href="#projects" data-zh="项目">Projects</a>
+      <a href="#cv" data-zh="教育与经历">Education &amp; Experience</a>
+      <a href="#contact" data-zh="联系">Contact</a>
+      <button class="language" type="button" id="language" lang="zh-Hans" hidden>中文</button>
+    </nav>
+  </header>
+  <main class="shell" id="main">
+    <section class="hero" aria-labelledby="name">
+      <div class="intro">
+        <h1 id="name">Xinyue Yang <span class="native-name" lang="zh-Hans">杨昕岳</span></h1>
+        <p class="intro-copy" data-zh="我是西交利物浦大学数据科学本科生，目前研究如何用视觉基础模型做三维医学影像分割。">I’m a data science undergraduate at Xi’an Jiaotong-Liverpool University studying how vision foundation models can segment 3D medical images.</p>
+        <div class="hero-links" aria-label="Profile links" data-zh-label="个人资料链接">
+          <a href="mailto:Xinyue.Yang23@student.xjtlu.edu.cn" data-zh="邮箱">Email</a>
+          <a href="#cv" data-zh="履历">CV</a>
+          <a href="assets/research-proposal.pdf" data-zh="研究提案（PDF）">Proposal (PDF)</a>
+          <a href="https://github.com/Chloeee77777">GitHub</a>
+        </div>
+      </div>
+      <div class="portrait">
+        <img src="assets/xinyue-yang.webp" width="1350" height="900" alt="Xinyue Yang" data-zh-alt="杨昕岳的照片">
+      </div>
+    </section>
+
+    <section id="research" class="section cv-section" aria-labelledby="research-title">
+      <div class="section-heading"><h2 id="research-title" data-zh="研究">Research</h2></div>
+      <div class="timeline">
+        <article class="entry">
+          <div class="entry-date"><span class="current"><span aria-hidden="true"></span><span data-zh="进行中">Ongoing</span></span></div>
+          <div class="entry-body">
+            <h3 data-zh="三维医学影像自动分割">Automatic 3D medical image segmentation</h3>
+            <p class="entry-meta" data-zh="研究助理 · 西交利物浦大学">Research Assistant · Xi’an Jiaotong-Liverpool University</p>
+            <p data-zh="我关注两个问题：如何从影像本身生成提示，以及模型应该从邻近切片借用多少信息。我测试了 SAM 的逐切片输入、滑动窗口、跨切片特征融合和自动掩膜提示，并在腹部 CT 和心脏 MRI 上比较三维预测。">I investigate how to generate prompts from an image and how much information to borrow from nearby slices. I’ve tested slice-wise inputs, sliding windows, cross-slice feature fusion and automatic mask prompting with SAM, and compared volumetric predictions on abdominal CT and cardiac MRI.</p>
+            <details class="entry-detail"><summary data-zh="实验中遇到的问题">A question from the experiments</summary><p data-zh="如果第一张切片的提示有误，记忆模块也可能把这个错误带到后面的切片。我用不同输入窗口和提示设置做对照，观察什么时候共享信息能改善分割。">When the initial prompt is wrong, a memory module can carry that error into subsequent slices. I varied the input window and prompting setup to see when sharing information helps.</p></details>
+            <details class="entry-detail viewer-detail" id="slice-explorer">
+              <summary data-zh="浏览 SAM3D 复现切片">Explore the SAM3D reproduction</summary>
+      <figure class="volume">
+        <div class="volume-header"><span data-zh="切片浏览器">Slice explorer</span><span class="volume-type" data-zh="腹部 CT · 轴位">Abdominal CT · Axial</span></div>
+        <div class="volume-window">
+          <img id="scan-preview" src="assets/preview.webp" width="240" height="240" alt="Abdominal CT with SAM3D segmentation overlay" data-zh-alt="叠加 SAM3D 分割预测的腹部 CT 切片">
+          <canvas id="scan" width="240" height="240" role="img" aria-label="Abdominal CT with SAM3D segmentation overlay" hidden></canvas>
+        </div>
+        <div class="viewer-controls" id="viewer-controls" hidden>
+          <div class="view-modes" role="group" aria-label="Overlay" data-zh-label="叠加层">
+            <button type="button" data-mode="ct" aria-pressed="false" data-zh="原始 CT">CT only</button>
+            <button type="button" data-mode="reference" aria-pressed="false" data-zh="参考标注">Reference</button>
+            <button type="button" data-mode="prediction" aria-pressed="true" data-zh="预测">Prediction</button>
+          </div>
+          <div class="volume-control">
+            <label for="slice"><span data-zh="切片">Slice</span> <output id="slice-number" for="slice">12 / 24</output></label>
+            <input id="slice" type="range" min="1" max="24" value="12">
+          </div>
+        </div>
+        <figcaption><span data-zh="用 3D Slicer 从我的 SAM3D 复现实验导出。影像来自">Exported in 3D Slicer from my SAM3D reproduction. Imaging source</span> <a href="https://www.synapse.org/Synapse:syn3193805/wiki/217789">BTCV / Synapse</a>.</figcaption>
+      </figure>
+            </details>
+          </div>
+        </article>
+        <article class="entry">
+          <div class="entry-date" data-zh="研究提案">Proposal</div>
+          <div class="entry-body">
+            <h3 data-zh="三维分割的测试时适应">Test-time adaptation for 3D segmentation</h3>
+            <p data-zh="提案研究如何在推理时借助稀疏记忆和语义先验。在不做反向传播的条件下，稀疏记忆能否帮助模型保持跨切片的解剖连贯性？语义线索能否帮助模型辨别低对比区域？">My proposal examines whether sparse memory can preserve anatomical continuity across slices and whether semantic priors can help distinguish low-contrast structures, without backpropagation at inference time.</p>
+            <a class="entry-link" href="assets/research-proposal.pdf" data-zh="阅读提案全文（PDF）">Read the full proposal (PDF)</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="projects" class="section cv-section" aria-labelledby="projects-title">
+      <div class="section-heading"><h2 id="projects-title" data-zh="项目">Projects</h2></div>
+      <div class="timeline">
+        <article class="entry">
+          <div class="entry-date">2026</div>
+          <div class="entry-body">
+            <h3 data-zh="OcuLab · 眼底影像标注与分割">OcuLab · Retinal image annotation and segmentation</h3>
+            <p class="entry-meta" data-zh="项目负责人 · 独立搭建 Web 应用 · ENT">Project lead · Sole builder of the web app · ENT</p>
+            <p data-zh="我主导推进 OcuLab，并独立搭建和迭代了整个网页应用。原型围绕眼底病灶标注设计：在眼底照片上框选区域，得到分割草稿，再人工修订、复核和导出。">I led OcuLab and built and iterated the entire web app. The prototype is designed around fundus lesion annotation: draw a box on a retinal image, obtain a draft mask, then refine, review and export it.</p>
+            <div class="entry-links">
+              <a class="entry-link" href="https://oculo-assist-copy-3a8f03e7.base44.app" data-zh="最新演示">Latest demo</a>
+              <a class="entry-link" href="https://important-oculo-vision-flow.base44.app" data-zh="早期版本">Earlier version</a>
+            </div>
+          </div>
+        </article>
+        <article class="entry">
+          <div class="entry-date" data-zh="2025.06–09">Jun–Sep 2025</div>
+          <div class="entry-body">
+            <h3 data-zh="基于知识图谱的多轮对话">Multi-turn dialogue with knowledge graphs</h3>
+            <p class="entry-meta" data-zh="西交利物浦大学本科生暑期研究项目（SURF）">Summer Undergraduate Research Fellowship · XJTLU</p>
+            <p data-zh="我参与实现了意图解析、对话状态管理与提示生成，构建了用于检索的旅游知识图谱，并设计了让系统主动追问缺失信息的机制。">I worked on intent parsing, dialogue state and prompt generation, built a tourism knowledge graph for retrieval, and designed a mechanism for asking follow-up questions when information was missing.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="cv" class="section cv-section" aria-labelledby="cv-title">
+      <div class="section-heading"><h2 id="cv-title" data-zh="教育与经历">Education &amp; Experience</h2></div>
+      <div class="timeline">
+        <article class="entry">
+          <div class="entry-date" data-zh="2023–2027（预计）">2023–2027 (expected)</div>
+          <div class="entry-body">
+            <h3 data-zh="西交利物浦大学">Xi’an Jiaotong-Liverpool University</h3>
+            <p class="entry-meta" data-zh="工学荣誉学士 · 数据科学与大数据技术（当代企业家方向）">BEng (Hons) · Data Science and Big Data Technology with Contemporary Entrepreneurialism</p>
+            <p data-zh="校级学术优秀奖 · 2026–27 学年">University Academic Excellence Award · 2026–27</p>
+          </div>
+        </article>
+        <article class="entry">
+          <div class="entry-date" data-zh="2025.12–2026.02">Dec 2025–Feb 2026</div>
+          <div class="entry-body">
+            <h3 data-zh="中国商飞上海飞机设计研究院">COMAC Shanghai Aircraft Design &amp; Research Institute</h3>
+            <p class="entry-meta" data-zh="AI 研发实习生">AI R&amp;D Intern</p>
+            <p data-zh="我参与构建了一个大型软件追溯知识图谱，把需求、设计文档、源文件和函数关联起来，支持追查依赖和分析变更影响。">I developed a large software traceability knowledge graph linking requirements, design documentation, source files and functions, supporting dependency tracing and change-impact analysis.</p>
+          </div>
+        </article>
+        <article class="entry">
+          <div class="entry-date" data-zh="2024.07–09">Jul–Sep 2024</div>
+          <div class="entry-body">
+            <h3 data-zh="广西农投大数据科技有限公司">Guangxi Rural Investment Big Data Technology</h3>
+            <p class="entry-meta" data-zh="数据分析实习">Data Analysis Intern</p>
+            <p data-zh="用 Python 和 SQL 分析平台运营数据、可视化关键指标，并尝试用统计模型预测需求变化。">Analysed platform operations with Python and SQL, visualised key metrics and explored statistical models for demand forecasting.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="section cv-section" aria-labelledby="contact-title">
+      <div class="section-heading"><h2 id="contact-title" data-zh="联系">Contact</h2></div>
+      <div class="contact-links">
+        <a href="mailto:Xinyue.Yang23@student.xjtlu.edu.cn">Xinyue.Yang23@student.xjtlu.edu.cn</a>
+        <a href="https://github.com/Chloeee77777">GitHub</a>
+      </div>
+    </section>
+  </main>
+  <footer class="shell footer"><span>Xinyue Yang</span><a href="#top" data-zh="回到顶部">Back to top</a></footer>
+</body>
+</html>
